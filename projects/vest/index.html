@@ -63,7 +63,7 @@
                   <div class="is-size-5 publication-authors">
                     <span class="author-block"><sup>1</sup>University of Macau,</span>
                     <span class="author-block"><sup>2</sup>Texas A&M University,</span>
-                    <span class="author-block"><sup>3</sup>Institute of Collaborative Innovation</span>
+                    <span class="author-block"><sup>3</sup>IAIBS</span>
                   </div>
 
                   <div class="is-size-6 publication-authors">
@@ -122,26 +122,18 @@
         <h2 class="title is-3">Overview</h2>
         <div class="content has-text-justified">
           <p>
-            Few-Shot Recognition (FSR) tackles classification tasks by training with minimal task-specific labeled data. 
-            Prevailing methods adapt or finetune a pretrained Vision-Language Model (VLM) and augment the scarce training data by retrieving task-relevant but noisy samples from open data sources. 
-            The finetuned VLM generalizes decently well to the task-specific in-distribution (ID) test data but struggles with out-of-distribution (OOD) test data.
-            <!-- Through comprehensive comparisons of adaptation methods, we uncover three key findings: -->
-            <!-- <ol type="1">
-                <li>finetuning with proper hyperparameters significantly outperforms prompt tuning and linear probing, which are common <em>de facto</em> methods in VLM adaptation;</li>
-                <li>visual encoder-only finetuning achieves better efficiency and accuracy (both ID and OOD) than contrastively finetuning both visual and textual encoders;</li>
-                <li>finetuning the top layers of the visual encoder provides the best balance between ID and OOD accuracy.</li>
-            </ol> -->
-            <!-- Building on these findings,  -->
+            Few-Shot Recognition (FSR) suffers from limited task-specific training data and the absence of validation data for model selection and hyperparameter tuning, often leading to overfitting and poor out-of-distribution (OOD) generalization. 
+            While retrieved data offer a potential source of validation, directly using their accuracy favors no adaptation dueto their OOD nature.
           </p>
           <div style="display: flex; justify-content: center; align-items: center;">
             <img src="static/images/fig_benchmark.png" alt="benchmark figure" style="max-width: 100%; max-height: 100%;">
           </div>
           <p style="margin-top: 20px">
-            The core challenge of FSR is data scarcity, extending beyond limited training data to a complete lack of validation data.
-            We introduce a novel validation strategy that harmonizes <u><em>performance gain</em></u> and <u><em>degradation</em></u> on the few-shot ID data and the retrieved data, respectively. 
-            Our validation enables parameter selection for partial finetuning and checkpoint selection, mitigating overfitting and improving test-data generalization. 
-            We unify this strategy with robust learning into a cohesive framework: <b>V</b>alidation-<b>E</b>nabled <b>S</b>tage-wise <b>T</b>uning (<b>VEST</b>).
-            Extensive experiments on the established ImageNet OOD benchmarks show that VEST significantly outperforms existing VLM adaptation methods, achieving state-of-the-art FSR performance on both ID and OOD data.       
+            To resolve this dilemma, we formulate validation as a multi-objective optimization (MOO) problem between <u><em>performance gains</em></u> on the few-shot ID data and the <u><em>performance preservation</em></u> on the retrieved data.
+            We introduce a simple yet effective validation strategy by choosing an operating point on the Pareto front of the MOO problem.
+            This strategy enables hyperparameter tuning, which had been unrealistically done by using test data, thereby mitigating overfitting and improving generalization. 
+            We integrate it into a stage-wise finetuning pipeline, termed <b>V</b>alidation-<b>E</b>nabled <b>S</b>tage-wise <b>T</b>uning (<b>VEST</b>).
+            Extensive experiments on five established benchmarks show that VEST consistently outperforms existing approaches on both ID and OOD test data.
           </p>
         </div>
       </div>
@@ -164,7 +156,9 @@
         
         <div class="content has-text-justified" style="max-width: 80%; margin: 0 auto;">
           <p style="margin-top: 30px">
-            Due to data scarcity, FSR cannot provide a validation set and is especially prone to overfitting.
+            Due to data scarcity, no validation data practically exist in FSR.
+            Solely relying on the training accuracy (cf. the dark blue curve on figure below) will select the last checkpoints.
+            They produce notably degraded ID and OOD test accuracy compared with the earlier checkpoints which should preferably be selected.
             Inspired by the recent work <a href="https://tian1327.github.io/SWAT/" target="_blank" style="color: RGB(32, 156, 238); text-decoration: underline;">SWAT</a>, which retrieves task-relevant data from open data resources to augment few-shot training images, 
             we exploit such data for validation.
           </p>
@@ -226,7 +220,7 @@
           <h4 class="title is-5">gF1 enables checkpoint selection</h4>
           
           <div style="display: flex; justify-content: center; align-items: center;">
-            <img src="static/images/fig_ckpt_selection.png" alt="ckpt selection figure", style="width: 65%; height: auto;"/>
+            <img src="static/images/fig_ckpt_selection.png" alt="ckpt selection figure", style="width: 100%; height: auto;"/>
           </div>
 
           <p style="margin-top: 20px">
@@ -270,70 +264,10 @@
 
 
 
-<!-- Method: RA and AP -->
-<section class="section hero is-light2">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-five-fifths">
-        <div style="max-width: 100%; margin: 0 auto;">
-          <h2 class="title is-3">Retrieval Augmentation and Adversarial Perturbation improve ID and OOD accuracy</h2>
-        </div>
-        <div class="content has-text-justified" style="max-width: 80%; margin: 0 auto;">
-          <br>
-          <br>
-          <div class="container" style="display: flex; align-items: center; gap: 20px;">
-            <div class="text" style="flex: 3;">
-              <h4 class="title is-5">Retrieval Augmentation</h4>
-              <p>
-                Retrieval Augmentation (RA) leverages publicly available data to enhance performances on downstream tasks.
-                It retrieves task-relevant examples and uses them to adapt pretrained models. 
-              </p>
-              <p>
-                We adopt string matching-based RA approach to retrieve images from the VLM's pretraining dataset <a href="https://laion.ai/blog/laion-400-open-dataset/" target="_blank" style="color: RGB(32, 156, 238); text-decoration: underline;">LAION-400M</a>,
-                and <b>employ such data to PFT a VLM</b>.
-                The results of incorporating RA with PFT show that <b>RA yields significant OOD accuracy gains</b>.
-              </p>
-            </div>
-            <div class="image" style="flex: 1;">
-              <img src="static/images/fig_RA.png" alt="RA figure" style="width: 100%; height: auto;">
-            </div>
-          </div>
-          
-
-          <br>
-          <br>
-
-
-
-          <div class="container" style="display: flex; align-items: center; gap: 20px;">
-            <div class="image" style="flex: 1;">
-              <img src="static/images/fig_AP.png" alt="AP figure" style="width: 80%; height: auto;">
-            </div>
-            <div class="text" style="flex: 3;">
-              <h4 class="title is-5">Adversarial Perturbation</h4>
-              <p>
-                Adversarial Perturbation (AP) perturbs input data by purposefully attacking the learned model.
-                One method of AP is to use projected gradient descent (PGD) to iteratively perturb an input example using the negative loss function.
-                <!-- Incorporating AP in learning is shown to improve the robustness of the learned model to adversarial attacks, but under-explored in OOD generalization research.  -->
-              </p>
-              <p>
-                While AP typically applies to input image, we <b>apply it to the <span style="color: RGB(194, 54, 187);">features</span> with PFT</b> for better efficiency, <b>yielding remarkable improvements for both ID and OOD accuracy</b>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End method: RA and AP -->
-
-
-
 
 
 <!-- Method: VEST -->
-<section class="section hero is-light">
+<section class="section hero is-light2">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-five-fifths">
@@ -346,32 +280,31 @@
           <br>
           <br>
           <div style="display: flex; justify-content: center; align-items: center;">
-            <img src="static/images/tab_ablation.png" alt="ablation table" style="max-width: 100%; max-height: 100%;">
+            <img src="static/images/tab_ablation.png" alt="ablation table" style="max-width: 45%; max-height: 100%;">
           </div>
 
           <br>
           <h4 class="title is-5">One-stage training</h4>
           <p>
-            Our experiments reveal that naively combining RA and AP does not yield remarkable improvements on ID and OOD accuracy. 
+            Our experiments reveal that one-stage finetuning with RA provides limited gains in ID accuracy . 
             We conjecture the reason is that the retrieved examples have
             <ol type="1">
               <li>label noises.</li>
               <li>distributional shifts compared with task-specific training images.</li>
-              <li>imbalanced class distributions.</li>
             </ol>
-            To address these issues, we propose a stage-wise finetuning pipeline.
+            To address these issues, we adopt a stage-wise finetuning pipeline.
           </p>
 
           <br>
           <h4 class="title is-5">Stage-wise training</h4>
             <p>
               Through empirical evaluation of stage-wise approaches, we develop <b>VEST</b> (highlighted in <span style="background-color: RGB(206, 239, 255); padding: 0 2px;">blue</span>) 
-              that incorporates RA and AP to PFT the visual encoder with our validation strategy in three stages:
+              that incorporates RA to PFT the visual encoder with our validation strategy in three stages:
             </p>
             <ul>
-              <li>Stage 0: Layer selection for PFT with validation.</li>
+              <li>Stage 0: Layer selection for PFT by the proposed validation.</li>
               <li>Stage 1: PFT with both ID few-shot training data and the retrieved data.</li>
-              <li>Stage 2: PFT with AP on the ID few-shot training data.</li>
+              <li>Stage 2: PFT on the ID few-shot training data.</li>
             </ul>
         </div>
       </div>
@@ -383,7 +316,7 @@
 
 
 <!-- SOTA -->
-<section class="section hero is-light2">
+<section class="section hero is-light">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-five-fifths">
@@ -391,7 +324,7 @@
           <h2 class="title is-3">VEST achieves state-of-the-art performance</h2>
         </div>
         
-        <div class="content has-text-justified" style="max-width: 80%; margin: 0 auto;">
+        <div class="content has-text-justified" style="max-width: 60%; margin: 0 auto;">
           <br>
           <br>
           <div style="display: flex; justify-content: center; align-items: center;">
