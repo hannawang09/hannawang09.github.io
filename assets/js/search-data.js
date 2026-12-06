@@ -42,7 +42,12 @@ ninja.data = [{
           section: "News",},{id: "news-our-paper-few-shot-visual-species-recognition-with-synthesized-species-images-is-available-at-arxiv-now",
           title: 'Our paper “Few-Shot Visual Species Recognition with Synthesized Species Images” is available at...',
           description: "",
-          section: "News",},{id: "projects-vest",
+          section: "News",},{id: "projects-boisr",
+          title: 'BOISR',
+          description: "Few-Shot Visual Species Recognition with Synthesized Species Images",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/boisr.html";
+            },},{id: "projects-vest",
           title: 'VEST',
           description: "Enabling Validation for Robust Few-Shot Recognition",
           section: "Projects",handler: () => {
