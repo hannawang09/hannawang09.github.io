@@ -142,7 +142,7 @@
         <h2 class="title is-3">Overview</h2>
         <div class="content has-text-justified">
           <p>
-            Few-Shot Recognition (FSR) suffers from limited task-specific training data and the absence of validation data for model selection and hyperparameter tuning, often leading to overfitting and poor out-of-distribution (OOD) generalization. 
+            Few-Shot Recognition (FSR) suffers from limited task-specific training data and the absence of validation data, often leading to overfitting and poor out-of-distribution (OOD) generalization. 
             While retrieved data offer a potential source of validation, directly using their accuracy favors no adaptation due to their OOD nature.
           </p>
           <div style="display: flex; justify-content: center; align-items: center;">
@@ -178,7 +178,7 @@
           <p style="margin-top: 30px">
             Due to data scarcity, no validation data practically exist in FSR.
             Solely relying on the training accuracy will <b><span style="color: RGB(194, 54, 187);">select the last overfitting checkpoints</span></b>.
-            Inspired by the recent work <a href="https://tian1327.github.io/SWAT/" target="_blank" style="color: RGB(32, 156, 238); text-decoration: underline;">SWAT</a>, which retrieves task-relevant data from open data resources to augment few-shot training images, 
+            Inspired by <a href="https://tian1327.github.io/SWAT/" target="_blank" style="color: RGB(32, 156, 238); text-decoration: underline;">SWAT</a>, which retrieves task-relevant data from open world to augment few-shot training images, 
             we exploit such data for validation.
           </p>
 
@@ -187,11 +187,11 @@
           </div>
 
           <p style="margin-top: 20px">
-            A straightforward idea is to pack the retrieved data as the validation set. 
-            However, the retrieved data is OOD compared to the task-specific few-shot training data.
-            This causes the validation logic to <b><span style="color: RGB(194, 54, 187);">favor the pretrained model without finetuning on the ID data</span></b>.
+            However, as the retrieved data is OOD compared to the task-specific few-shot training data,
+            directly using them for validation <b><span style="color: RGB(194, 54, 187);">favors the pretrained model without finetuning on the ID data</span></b>.
+          </p>
           <p style="margin-top: 20px">
-            This dilemma motivates us to formulate validation as a multi-objective optimization (MOO) problem between two <em>conflicting objectives</em> :
+            This dilemma motivates us to formulate validation as a MOO problem between two <em>conflicting objectives</em> :
             <ol>
               <li>performance gains on the few-shot ID data</li>
               <li>performance preservation on the retrieved data</li>
@@ -239,7 +239,7 @@
           <h4 class="title is-5">Properties of gF1</h4>
           
           <div style="display: flex; justify-content: center; align-items: center;">
-            <img src="static/images/fig_theorem.png" alt="ckpt selection figure", style="width: 100%; height: auto;"/>
+            <img src="static/images/fig_theorem.png" alt="theorem figure", style="width: 100%; height: auto;"/>
           </div>
 
           <p style="margin-top: 20px">
@@ -265,9 +265,9 @@
           </div>
 
           <p style="margin-top: 20px">
-            Our validation strategy selects the checkpoint at epoch-3 after fully finetuning the VLM.
-            We verify this selection by comparing all checkpoints w.r.t accuracies on the OOD and ID test data.
-            <b>Results show that the selected checkpoint does generalize robustly well to the test data.</b>
+            When fully finetuning a VLM, gF1 selects the epoch-3 checkpoint.
+            Comparing all checkpoints w.r.t accuracies on ID and OOD test data confirms that 
+            <b>the selected checkpoint does generalize robustly</b>.
           </p>
 
 
@@ -286,7 +286,7 @@
           </div>
 
           <p style="margin-top: 20px">
-            The gF1 score enables tuning various hyperparameters; 
+            gF1 enables tuning various hyperparameters; 
             we use it to decide how many top layers to partially finetune (PFT) in a Transformer.
             In practice, it selects the top-4 layers.
             The resulting checkpoint accuracies for different \(k\) on the ID and OOD test sets demonstrat that 
@@ -325,27 +325,17 @@
             <img src="static/images/tab_ablation.png" alt="ablation table" style="max-width: 45%; max-height: 100%;">
           </div>
 
-          <br>
-          <h4 class="title is-5">One-stage training</h4>
-          <p>
-            Our experiments reveal that one-stage finetuning with RA provides limited gains in ID accuracy. 
-            We conjecture the reason is that the retrieved examples have 
-            <em>label noises</em> and <em>distributional shifts compared with task-specific training images</em>.
 
-            To address these issues, we adopt a stage-wise finetuning pipeline.
-          </p>
-
-          <br>
-          <h4 class="title is-5">Stage-wise training</h4>
-            <p>
-              Through empirical evaluation of stage-wise approaches, we develop <span style="background-color: RGB(206, 239, 255); padding: 0 2px;"><b>VEST</b></span>
-              that incorporates RA to PFT the visual encoder with our validation strategy in three stages:
-            </p>
+          <p style="margin-top: 20px">
+            One-stage training with retrieval augmentation (RA) yields limited ID gains due to label noise and distribution shift.
+            To address these issues, we adopt a stage-wise finetuning pipeline <span style="background-color: RGB(206, 239, 255); padding: 0 2px;"><b>VEST</b></span>
+            that incorporates RA to PFT the visual encoder with our validation strategy in three stages:
             <ul>
               <li>Stage 0: Layer selection for PFT by the proposed validation.</li>
               <li>Stage 1: PFT with both ID few-shot training data and the retrieved data.</li>
               <li>Stage 2: PFT on the ID few-shot training data.</li>
             </ul>
+          </p>
         </div>
       </div>
     </div>
@@ -364,11 +354,11 @@
           <h2 class="title is-3">VEST achieves state-of-the-art performance</h2>
         </div>
         
-        <div class="content has-text-justified" style="max-width: 60%; margin: 0 auto;">
+        <div class="content has-text-justified" style="max-width: 80%; margin: 0 auto;">
           <br>
           <br>
           <div style="display: flex; justify-content: center; align-items: center;">
-            <img src="static/images/fig_SOTA.png" alt="SOTA figure" style="max-width: 60%; max-height: 100%;">
+            <img src="static/images/fig_SOTA.png" alt="SOTA figure" style="max-width: 50%; max-height: 100%;">
           </div>
           <p style="margin-top: 20px">
             We compare representative VLM adaptation methods categorized into 
@@ -376,7 +366,7 @@
             <span style="color: RGB(44, 160, 44);">Finetuning (FT)</span>, 
             <span style="color: RGB(148, 103, 189);">Adapter Learning (AL</span>) 
             and <span style="color: RGB(31, 119, 180);">Linear Probing (LP)</span>. 
-            Our method <b>VEST</b> significantly outperforms existing adaptation methods in both ID and OOD accuracy with a moderate number of learned parameters.
+            Our method <b>VEST</b> significantly outperforms existing methods in both ID and OOD accuracy with a moderate number of learned parameters.
           </p>
         </div>
       </div>
