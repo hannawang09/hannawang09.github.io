@@ -40,14 +40,27 @@
   <script id="MathJax-script" async 
             src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
+
+
 <body>
-
-
   <section class="hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
+          <div class="mb-3">
+            <span class="tag is-rounded" style="
+              background-color: #fdf2f8;
+              color: #be185d;
+              border: 1px solid #fbcfe8;
+              font-weight: 600;
+              font-size: 1.2rem;
+              letter-spacing: 0.06em;
+              padding: 0.4rem 1.1rem;
+            ">
+              ICLR 2027
+            </span>
+          </div>
             <h1 class="title is-1 publication-title">Enabling Validation for Robust Few-Shot Recognition</h1>
             <div class="is-size-5 publication-authors">
               <!-- Paper authors -->
@@ -69,10 +82,10 @@
                   <div class="is-size-6 publication-authors">
                     <sup>*</sup>Equal contribution
                   </div>
-
+                 
                   <div class="column has-text-centered">
                     <div class="publication-links">
-                         <!-- Arxiv PDF link -->
+                      <!-- Arxiv PDF link -->
                       <span class="link-block">
                         <a href="https://arxiv.org/pdf/2506.04713" target="_blank"
                         class="external-link button is-normal is-rounded is-dark">
@@ -80,32 +93,39 @@
                           <i class="fas fa-file-pdf"></i>
                         </span>
                         <span>Paper</span>
-                      </a>
-                    </span>
+                        </a>
+                      </span>
 
-                  <!-- Github link -->
-                  <span class="link-block">
-                    <a href="https://github.com/hannawang09/VEST" target="_blank"
-                    class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon">
-                      <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
+                      <!-- Github link -->
+                      <span class="link-block">
+                        <a href="https://github.com/hannawang09/VEST" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fab fa-github"></i>
+                        </span>
+                        <span>Code</span>
+                        </a>
+                      </span>
 
-                <!-- ArXiv abstract Link -->
-                <span class="link-block">
-                  <a href="http://arxiv.org/abs/2506.04713" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-            </div>
-          </div>
+                      <!-- ArXiv abstract Link -->
+                      <span class="link-block">
+                        <a href="http://arxiv.org/abs/2506.04713" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="ai ai-arxiv"></i>
+                        </span>
+                        <span>arXiv</span>
+                        </a>
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div class="columns is-centered has-text-centered" style="margin-top: 20px">
+                    <div class="column is-four-fifths">
+                    <strong style="color: #24292f;">TL;DR:</strong> We present a realistic validation method for checkpoint selection and hyperparameter tuning in few-shot image recognition.
+                    </div>
+                  </div>
+                  
         </div>
       </div>
     </div>
@@ -123,7 +143,7 @@
         <div class="content has-text-justified">
           <p>
             Few-Shot Recognition (FSR) suffers from limited task-specific training data and the absence of validation data for model selection and hyperparameter tuning, often leading to overfitting and poor out-of-distribution (OOD) generalization. 
-            While retrieved data offer a potential source of validation, directly using their accuracy favors no adaptation dueto their OOD nature.
+            While retrieved data offer a potential source of validation, directly using their accuracy favors no adaptation due to their OOD nature.
           </p>
           <div style="display: flex; justify-content: center; align-items: center;">
             <img src="static/images/fig_benchmark.png" alt="benchmark figure" style="max-width: 100%; max-height: 100%;">
@@ -131,9 +151,9 @@
           <p style="margin-top: 20px">
             To resolve this dilemma, we formulate validation as a multi-objective optimization (MOO) problem between <u><em>performance gains</em></u> on the few-shot ID data and the <u><em>performance preservation</em></u> on the retrieved data.
             We introduce a simple yet effective validation strategy by choosing an operating point on the Pareto front of the MOO problem.
-            This strategy enables hyperparameter tuning, which had been unrealistically done by using test data, thereby mitigating overfitting and improving generalization. 
+            This strategy enables checkpoint selection and hyperparameter tuning, thereby mitigating overfitting and improving generalization. 
             We integrate it into a stage-wise finetuning pipeline, termed <b>V</b>alidation-<b>E</b>nabled <b>S</b>tage-wise <b>T</b>uning (<b>VEST</b>).
-            Extensive experiments on five established benchmarks show that VEST consistently outperforms existing approaches on both ID and OOD test data.
+            <!-- Extensive experiments on five established benchmarks show that VEST consistently outperforms existing approaches on both ID and OOD test data. -->
           </p>
         </div>
       </div>
@@ -157,8 +177,7 @@
         <div class="content has-text-justified" style="max-width: 80%; margin: 0 auto;">
           <p style="margin-top: 30px">
             Due to data scarcity, no validation data practically exist in FSR.
-            Solely relying on the training accuracy (cf. the dark blue curve on figure below) will select the last checkpoints.
-            They produce notably degraded ID and OOD test accuracy compared with the earlier checkpoints which should preferably be selected.
+            Solely relying on the training accuracy will <b><span style="color: RGB(194, 54, 187);">select the last overfitting checkpoints</span></b>.
             Inspired by the recent work <a href="https://tian1327.github.io/SWAT/" target="_blank" style="color: RGB(32, 156, 238); text-decoration: underline;">SWAT</a>, which retrieves task-relevant data from open data resources to augment few-shot training images, 
             we exploit such data for validation.
           </p>
@@ -170,9 +189,13 @@
           <p style="margin-top: 20px">
             A straightforward idea is to pack the retrieved data as the validation set. 
             However, the retrieved data is OOD compared to the task-specific few-shot training data.
-            Consequently, the finetuned model on the ID data yields degraded performance on the retrieved data.
-            This causes the validation logic to <b><span style="color: RGB(194, 54, 187);">favor the pretrained model without any finetuning</span></b>, 
-            preventing effective finetuning to improve the generalization ability.
+            This causes the validation logic to <b><span style="color: RGB(194, 54, 187);">favor the pretrained model without finetuning on the ID data</span></b>.
+          <p style="margin-top: 20px">
+            This dilemma motivates us to formulate validation as a multi-objective optimization (MOO) problem between two <em>conflicting objectives</em> :
+            <ol>
+              <li>performance gains on the few-shot ID data</li>
+              <li>performance preservation on the retrieved data</li>
+            </ol>
           </p>
 
 
@@ -196,18 +219,16 @@
 
         <div class="content has-text-justified" style="max-width: 80%; margin: 0 auto;">
           <p style="margin-top: 30px" >
-            We present a validation strategy based on <em>''performance gains''</em> on the ID training data and the retrieved data.
-            Specifically, for each checkpoint, say at epoch-\(i\), we calculate its training accuracy (\(\text{acc}^i_{ID}\)) and the accuracy on the retrieved data (\(\text{acc}^i_{RT}\)).
-            We place all the checkpoints on a 2D plane with \(x\) and \(y\) specifying the two accuracies.
-            Then, for the \(t^{th}\) checkpoint, 
-            we compute its <em>''performance gains''</em> on the ID training data as \(\Delta_{ID}^t= \text{acc}^t_{ID} - \min_i(\text{acc}^i_{ID})\),
-            and on the retrieved data as \(\Delta_{RT}^t=\text{acc}^t_{RT}-\min_i(\text{acc}^i_{RT})\).
-            We measure the generalization ability of this checkpoint using their harmonic mean (in spirit of F1 score), 
-            dubbed <b><span style="color: RGB(194, 54, 187);">gF1</span></b>:
+            We introduce a validation metric that uses the <b>harmonic mean (F1 score)</b> of the two conflicting objectives above
+            to measure the generalization ability of a checkpoint, dubbed <b><span style="color: RGB(194, 54, 187);">gF1 score</span></b>:
 
             \begin{equation}
-                \text{gF1}^t = 2 \times   \frac{\Delta_{ID}^t \times \Delta_{RT}^t}{\Delta_{ID}^t + \Delta_{RT}^t}.
+                \text{gF1}^t = 2 \times \frac{\Delta_{ID}^t \times \Delta_{RT}^t}{\Delta_{ID}^t + \Delta_{RT}^t},
             \end{equation}
+
+            where \(\Delta_{ID}^t= \text{acc}^t_{ID} - \min_i(\text{acc}^i_{ID})\) denotes the <em>performance gain</em> on the ID training data 
+            for the \(t^{th}\) checkpoint,
+            and \(\Delta_{RT}^t=\text{acc}^t_{RT}-\min_i(\text{acc}^i_{RT})\) denotes its <em>performance preservation</em> on the retrieved data. 
           </p>
 
 
@@ -215,17 +236,37 @@
           <br>
 
 
+          <h4 class="title is-5">Properties of gF1</h4>
+          
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <img src="static/images/fig_theorem.png" alt="ckpt selection figure", style="width: 100%; height: auto;"/>
+          </div>
+
+          <p style="margin-top: 20px">
+            gF1 has three key properties:
+            <ol>
+              <li>It guarantees the selection of a Pareto-optimal point in the MOO problem.</li>
+              <li>It is more sensitive to the weaker objective.</li>
+              <li>Min-subtraction does not alter the underlying Pareto front.</li>
+            </ol>
+          </p>
+
+
+          
+          <br>
+          <br>
+
 
 
           <h4 class="title is-5">gF1 enables checkpoint selection</h4>
           
           <div style="display: flex; justify-content: center; align-items: center;">
-            <img src="static/images/fig_ckpt_selection.png" alt="ckpt selection figure", style="width: 100%; height: auto;"/>
+            <img src="static/images/fig_ckpt_selection.png" alt="ckpt selection figure", style="width: 80%; height: auto;"/>
           </div>
 
           <p style="margin-top: 20px">
             Our validation strategy selects the checkpoint at epoch-3 after fully finetuning the VLM.
-            We verify this selection by comparing these checkpoints w.r.t accuracies on the OOD and ID test data.
+            We verify this selection by comparing all checkpoints w.r.t accuracies on the OOD and ID test data.
             <b>Results show that the selected checkpoint does generalize robustly well to the test data.</b>
           </p>
 
@@ -240,12 +281,13 @@
           
           <h4 class="title is-5">gF1 enables layer selection</h4>
           
-          <div class="item">
-            <img src="static/images/fig_layer_selection.png" alt="layer selection figure"/>
+          <div class="item" style="display: flex; justify-content: center; align-items: center;">
+            <img src="static/images/fig_layer_selection.png" alt="layer selection figure" style="width: 80%; height: auto;"/>
           </div>
 
           <p style="margin-top: 20px">
-            We extend our validation strategy to decide how many top layers to partially finetune (PFT) in a Transformer.
+            The gF1 score enables tuning various hyperparameters; 
+            we use it to decide how many top layers to partially finetune (PFT) in a Transformer.
             In practice, it selects the top-4 layers.
             The resulting checkpoint accuracies for different \(k\) on the ID and OOD test sets demonstrat that 
             <b>our validation strategy effectively determines the top-\(k\) layers to PFT for better robustness and generalization.</b>
@@ -286,19 +328,17 @@
           <br>
           <h4 class="title is-5">One-stage training</h4>
           <p>
-            Our experiments reveal that one-stage finetuning with RA provides limited gains in ID accuracy . 
-            We conjecture the reason is that the retrieved examples have
-            <ol type="1">
-              <li>label noises.</li>
-              <li>distributional shifts compared with task-specific training images.</li>
-            </ol>
+            Our experiments reveal that one-stage finetuning with RA provides limited gains in ID accuracy. 
+            We conjecture the reason is that the retrieved examples have 
+            <em>label noises</em> and <em>distributional shifts compared with task-specific training images</em>.
+
             To address these issues, we adopt a stage-wise finetuning pipeline.
           </p>
 
           <br>
           <h4 class="title is-5">Stage-wise training</h4>
             <p>
-              Through empirical evaluation of stage-wise approaches, we develop <b>VEST</b> (highlighted in <span style="background-color: RGB(206, 239, 255); padding: 0 2px;">blue</span>) 
+              Through empirical evaluation of stage-wise approaches, we develop <span style="background-color: RGB(206, 239, 255); padding: 0 2px;"><b>VEST</b></span>
               that incorporates RA to PFT the visual encoder with our validation strategy in three stages:
             </p>
             <ul>
@@ -331,7 +371,11 @@
             <img src="static/images/fig_SOTA.png" alt="SOTA figure" style="max-width: 60%; max-height: 100%;">
           </div>
           <p style="margin-top: 20px">
-            We compare representative VLM adaptation methods categorized into Prompt Tuning (PT), Finetuning (FT), Adapter Learning (AL) and Linear Probing (LP). 
+            We compare representative VLM adaptation methods categorized into 
+            <span style="color: RGB(255, 127, 14);">Prompt Tuning (PT)</span>, 
+            <span style="color: RGB(44, 160, 44);">Finetuning (FT)</span>, 
+            <span style="color: RGB(148, 103, 189);">Adapter Learning (AL</span>) 
+            and <span style="color: RGB(31, 119, 180);">Linear Probing (LP)</span>. 
             Our method <b>VEST</b> significantly outperforms existing adaptation methods in both ID and OOD accuracy with a moderate number of learned parameters.
           </p>
         </div>

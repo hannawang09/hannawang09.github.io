@@ -137,4 +137,8 @@ body {
 }
 
 
-
+.external-link.button.is-dark:hover,
+.external-link.button.is-dark:active {
+    background-color: hsl(204, 86%, 53%) !important;
+    border-color: transparent !important;
+}
